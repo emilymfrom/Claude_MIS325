@@ -9,6 +9,68 @@
   --warn-bg: #fdf3e1;
   --warn: #9a6200;
   --radius: 12px;
+  --surface: #fff;
+  --toggle-active: #fff;
+  --on-accent: #fff;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  color-scheme: light;
+}
+
+/* Dark theme: used when the device is in dark mode, or when toggled on.
+   The [data-theme] attribute set by the toggle button overrides the device setting. */
+:root[data-theme="dark"] {
+  --accent: #34c79b;
+  --accent-soft: #15362c;
+  --text: #e8ecee;
+  --muted: #98a2a8;
+  --border: #33393d;
+  --bg: #0e1113;
+  --error: #ff7b6b;
+  --warn-bg: #3a2c12;
+  --warn: #f0b85a;
+  --surface: #1a1f22;
+  --toggle-active: #2b3236;
+  --on-accent: #0e1113;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #34c79b;
+    --accent-soft: #15362c;
+    --text: #e8ecee;
+    --muted: #98a2a8;
+    --border: #33393d;
+    --bg: #0e1113;
+    --error: #ff7b6b;
+    --warn-bg: #3a2c12;
+    --warn: #f0b85a;
+    --surface: #1a1f22;
+    --toggle-active: #2b3236;
+    --on-accent: #0e1113;
+    --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+/* Header with theme toggle */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.header h1 { margin: 0; }
+.theme-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +88,7 @@ body {
   max-width: 440px;
   margin: 0 auto;
   min-height: 100vh;
-  background: #fff;
+  background: var(--surface);
   padding: 20px 16px 32px;
 }
 
@@ -35,7 +97,7 @@ body {
     min-height: auto;
     margin: 32px auto;
     border-radius: 20px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--card-shadow);
     padding: 28px 24px 32px;
   }
 }
@@ -89,7 +151,7 @@ input {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 input:focus {
   outline: none;
@@ -123,14 +185,14 @@ button {
   min-height: 44px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font-weight: 600;
 }
 .preset.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* Even / Uneven toggle */
@@ -151,9 +213,9 @@ button {
   font-weight: 600;
 }
 .toggle-btn.active {
-  background: #fff;
+  background: var(--toggle-active);
   color: var(--text);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 /* People stepper */
@@ -167,7 +229,7 @@ button {
   min-height: 48px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   font-size: 1.4rem;
   color: var(--accent);
 }
@@ -193,7 +255,7 @@ button {
   min-height: 44px;
   border: 1px dashed var(--accent);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   color: var(--accent);
   font-weight: 600;
 }
@@ -273,7 +335,7 @@ button {
   margin-top: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   color: var(--muted);
 }
 

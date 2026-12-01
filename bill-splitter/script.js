@@ -300,6 +300,30 @@ function reset() {
 
 $("reset").addEventListener("click", reset);
 
+/* ---------- Dark mode ---------- */
+
+// Starts from the device's light/dark setting; the button overrides it for this visit.
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const themeBtn = $("theme-toggle");
+
+function isDark() {
+  const forced = document.documentElement.dataset.theme;
+  return forced ? forced === "dark" : systemDark.matches;
+}
+
+function syncThemeButton() {
+  const dark = isDark();
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+
+themeBtn.addEventListener("click", () => {
+  document.documentElement.dataset.theme = isDark() ? "light" : "dark";
+  syncThemeButton();
+});
+systemDark.addEventListener("change", syncThemeButton);
+syncThemeButton();
+
 /* ---------- Live updates ---------- */
 
 // One listener covers every input, including people rows added later.
