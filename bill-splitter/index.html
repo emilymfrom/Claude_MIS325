@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill Splitter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Bill Splitter</h1>
+
+    <!-- Bill inputs -->
+    <section class="group">
+      <div class="field">
+        <label for="subtotal">Subtotal</label>
+        <div class="input-wrap prefix" data-symbol="$">
+          <input id="subtotal" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+        </div>
+        <p class="error" id="subtotal-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="tax">Tax</label>
+        <div class="input-wrap prefix" data-symbol="$">
+          <input id="tax" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+        </div>
+        <p class="error" id="tax-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="tip">Tip <span class="hint">(on subtotal, before tax)</span></label>
+        <div class="presets" role="group" aria-label="Tip presets">
+          <button type="button" class="preset" data-tip="15">15%</button>
+          <button type="button" class="preset" data-tip="18">18%</button>
+          <button type="button" class="preset" data-tip="20">20%</button>
+          <button type="button" class="preset" data-tip="25">25%</button>
+        </div>
+        <div class="input-wrap suffix" data-symbol="%">
+          <input id="tip" type="text" inputmode="decimal" placeholder="Custom" autocomplete="off">
+        </div>
+        <p class="error" id="tip-error"></p>
+      </div>
+    </section>
+
+    <!-- Split mode toggle -->
+    <section class="group">
+      <div class="toggle" role="group" aria-label="Split mode">
+        <button type="button" class="toggle-btn active" data-mode="even" aria-pressed="true">Even</button>
+        <button type="button" class="toggle-btn" data-mode="uneven" aria-pressed="false">Uneven</button>
+      </div>
+
+      <!-- Even split -->
+      <div id="even-section">
+        <div class="field">
+          <label for="people">Number of people</label>
+          <div class="stepper">
+            <button type="button" class="step" id="people-minus" aria-label="Fewer people">−</button>
+            <input id="people" type="text" inputmode="numeric" value="2" autocomplete="off">
+            <button type="button" class="step" id="people-plus" aria-label="More people">+</button>
+          </div>
+          <p class="error" id="people-error"></p>
+        </div>
+      </div>
+
+      <!-- Uneven split -->
+      <div id="uneven-section" hidden>
+        <p class="hint">Enter what each person's items cost. Tax and tip are shared in proportion.</p>
+        <div id="people-list"></div>
+        <button type="button" class="add-btn" id="add-person">+ Add person</button>
+        <p class="status" id="unassigned"></p>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" aria-live="polite">
+      <dl class="summary">
+        <div><dt>Subtotal</dt><dd id="out-subtotal">—</dd></div>
+        <div><dt>Tax</dt><dd id="out-tax">—</dd></div>
+        <div><dt>Tip</dt><dd id="out-tip">—</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="out-grand">—</dd></div>
+      </dl>
+
+      <div id="even-result" class="each">
+        <span class="each-label">Each person pays</span>
+        <span class="each-amount" id="out-each">—</span>
+      </div>
+
+      <ul id="uneven-result" class="owes-list" hidden></ul>
+
+      <p class="extra" id="out-extra" hidden></p>
+    </section>
+
+    <button type="button" class="reset-btn" id="reset">Reset</button>
+  </main>
+
+  <template id="person-row">
+    <div class="person-row">
+      <input class="person-name" type="text" placeholder="Name" autocomplete="off" aria-label="Name">
+      <div class="input-wrap prefix" data-symbol="$">
+        <input class="person-items" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-label="Items cost">
+      </div>
+      <button type="button" class="remove-btn" aria-label="Remove person">✕</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
